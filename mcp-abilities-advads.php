@@ -3,7 +3,7 @@
  * Plugin Name: MCP Abilities - Advanced Ads
  * Plugin URI: https://devenia.com/plugins/mcp-abilities-advads/
  * Description: MCP abilities for Advanced Ads. Manage ads, placements, groups, and settings programmatically.
- * Version: 1.0.6
+ * Version: 1.0.7
  * Author: basicus
  * Author URI: https://profiles.wordpress.org/basicus/
  * License: GPL-2.0+
@@ -42,6 +42,18 @@ function mcp_advads_require_active(): ?array {
 
 function mcp_advads_permission_callback(): bool {
     return current_user_can( 'manage_options' );
+}
+
+/** @param int|WP_Error $result WordPress post save result. */
+function mcp_advads_post_save_error( $result ): ?array {
+    if ( is_int( $result ) && $result > 0 ) {
+        return null;
+    }
+
+    return array(
+        'success' => false,
+        'message' => is_wp_error( $result ) ? $result->get_error_message() : 'WordPress did not return a valid post ID.',
+    );
 }
 
 function mcp_advads_normalize_status( string $status ): string {
@@ -275,10 +287,10 @@ function mcp_register_advads_abilities(): void {
                     'post_title'   => $title,
                     'post_content' => $content,
                     'post_status'  => sanitize_key( $input['status'] ?? 'publish' ),
-                ) );
+                ), true );
 
-                if ( is_wp_error( $post_id ) ) {
-                    return array( 'success' => false, 'message' => $post_id->get_error_message() );
+                if ( $error = mcp_advads_post_save_error( $post_id ) ) {
+                    return $error;
                 }
 
                 $options = array();
@@ -356,9 +368,8 @@ function mcp_register_advads_abilities(): void {
                 }
 
                 if ( count( $update ) > 1 ) {
-                    $result = wp_update_post( $update, true );
-                    if ( is_wp_error( $result ) ) {
-                        return array( 'success' => false, 'message' => $result->get_error_message() );
+                    if ( $error = mcp_advads_post_save_error( wp_update_post( $update, true ) ) ) {
+                        return $error;
                     }
                 }
 
@@ -600,10 +611,10 @@ function mcp_register_advads_abilities(): void {
                     'post_title'  => sanitize_text_field( $input['name'] ),
                     'post_name'   => $slug,
                     'post_status' => 'publish',
-                ) );
+                ), true );
 
-                if ( is_wp_error( $post_id ) ) {
-                    return array( 'success' => false, 'message' => $post_id->get_error_message() );
+                if ( $error = mcp_advads_post_save_error( $post_id ) ) {
+                    return $error;
                 }
 
                 update_post_meta( $post_id, 'type', sanitize_text_field( $input['type'] ) );
@@ -668,9 +679,8 @@ function mcp_register_advads_abilities(): void {
                 }
 
                 if ( count( $update ) > 1 ) {
-                    $result = wp_update_post( $update, true );
-                    if ( is_wp_error( $result ) ) {
-                        return array( 'success' => false, 'message' => $result->get_error_message() );
+                    if ( $error = mcp_advads_post_save_error( wp_update_post( $update, true ) ) ) {
+                        return $error;
                     }
                 }
 

@@ -3,7 +3,7 @@ Contributors: basicus
 Tags: mcp, advanced-ads, adsense, ads
 Requires at least: 6.9
 Tested up to: 7.2
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://spdx.org/licenses/GPL-2.0-or-later.html
@@ -52,6 +52,9 @@ Use these 17 abilities to check which ads and groups a placement uses, work with
 Devenia MCP Updater is optional. Choose automatic updates for this plugin on the WordPress Plugins screen.
 
 == Changelog ==
+
+= 1.0.7 =
+* Report a failed ad or placement save before writing its settings. A failed creation no longer returns a successful result with ID zero.
 
 = 1.0.6 =
 * Describe the placement list as an array and include the new placement ID in the response schema.

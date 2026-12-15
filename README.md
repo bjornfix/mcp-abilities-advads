@@ -2,13 +2,13 @@
 
 Find out which ad a placement points to, inspect its status and check the saved result after an edit. Your MCP client works with the ads, groups and placements already in WordPress.
 
-[![Release 1.0.6](https://img.shields.io/badge/release-1.0.6-blue.svg)](https://downloads.devenia.com/mcp-abilities-advads.zip)
+[![Release 1.0.7](https://img.shields.io/badge/release-1.0.7-blue.svg)](https://downloads.devenia.com/mcp-abilities-advads.zip)
 [![License GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0%2B-blue.svg)](https://spdx.org/licenses/GPL-2.0-or-later.html)
 [![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-blue.svg)](https://wordpress.org/)
 [![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)](https://www.php.net/)
 
 - **Tested up to:** 7.2
-- **Stable tag:** 1.0.6
+- **Stable tag:** 1.0.7
 - **License:** GPLv2 or later
 - **Tags:** mcp, advanced-ads, adsense, ads
 
@@ -117,6 +117,10 @@ Check published counts and whether AdSense Auto ads are enabled.
 Read the target record first. A new ad defaults to published, and creating a placement publishes it immediately. Confirm the site, ID and requested change before writing. Deletions can be permanent. Keep ad code, account details and settings private.
 
 ## Changelog
+
+### 1.0.7
+
+- Report a failed ad or placement save before writing its settings. A failed creation no longer returns a successful result with ID zero.
 
 ### 1.0.6
 
