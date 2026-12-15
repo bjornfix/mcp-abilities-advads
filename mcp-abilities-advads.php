@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name: MCP Abilities - Advanced Ads
- * Plugin URI: https://github.com/bjornfix/mcp-abilities-advads
+ * Plugin URI: https://devenia.com/plugins/mcp-abilities-advads/
  * Description: MCP abilities for Advanced Ads. Manage ads, placements, groups, and settings programmatically.
- * Version: 1.0.5
+ * Version: 1.0.6
  * Author: basicus
  * Author URI: https://profiles.wordpress.org/basicus/
  * License: GPL-2.0+
+ * License URI: https://spdx.org/licenses/GPL-2.0-or-later.html
  * Requires at least: 6.9
  * Requires PHP: 7.4
  */
@@ -16,6 +17,11 @@ declare( strict_types=1 );
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
+
+add_action( 'admin_init', static function () {
+	require_once __DIR__ . '/includes/devenia-updater-notice.php';
+	mcp_abilities_advads_Updater_Notice::register( __FILE__ );
+} );
 
 function mcp_advads_check_dependencies(): bool {
     if ( function_exists( 'wp_register_ability' ) ) {
@@ -434,13 +440,13 @@ function mcp_register_advads_abilities(): void {
         'advads/list-placements',
         array(
             'label'               => 'List Placements',
-            'description'         => 'List all ad placements.',
+            'description'         => 'List ad placements and the number returned.',
             'category'            => 'site',
             'output_schema'       => array(
                 'type'       => 'object',
                 'properties' => array(
                     'success'    => array( 'type' => 'boolean' ),
-                    'placements' => array( 'type' => 'object' ),
+                    'placements' => array( 'type' => 'array', 'items' => array( 'type' => 'object' ) ),
                     'total'      => array( 'type' => 'integer' ),
                 ),
             ),
@@ -572,6 +578,7 @@ function mcp_register_advads_abilities(): void {
                 'properties' => array(
                     'success' => array( 'type' => 'boolean' ),
                     'slug'    => array( 'type' => 'string' ),
+                    'id'      => array( 'type' => 'integer' ),
                     'message' => array( 'type' => 'string' ),
                 ),
             ),

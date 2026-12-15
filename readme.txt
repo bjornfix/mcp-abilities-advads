@@ -2,48 +2,61 @@
 Contributors: basicus
 Tags: mcp, advanced-ads, adsense, ads
 Requires at least: 6.9
-Tested up to: 7.0
-Stable tag: 1.0.5
-Requires Plugins: mcp-expose-abilities
+Tested up to: 7.2
+Stable tag: 1.0.6
+Requires PHP: 7.4
 License: GPLv2 or later
+License URI: https://spdx.org/licenses/GPL-2.0-or-later.html
 
-MCP abilities for Advanced Ads (free version). Manage ads, placements, and settings programmatically.
+Inspect ads, check where they appear and manage Advanced Ads records from an authenticated MCP client.
 
 == Description ==
 
-This add-on provides 12 abilities for managing Advanced Ads through the MCP interface:
+Use these 17 abilities to check which ads and groups a placement uses, work with drafts and review site settings. The connected WordPress account needs the manage_options capability. Advanced Ads handles display and targeting.
 
-**Ads**
-* advads/list-ads - List all ads
-* advads/get-ad - Get ad details
-* advads/create-ad - Create new ad (plain, content, adsense types)
-* advads/update-ad - Update existing ad
-* advads/delete-ad - Delete ad
+= Ads =
 
-**Placements**
-* advads/list-placements - List all placements
-* advads/create-placement - Create placement (post_content, header, footer, etc.)
-* advads/update-placement - Update placement
-* advads/delete-placement - Delete placement
+* advads/list-ads - Filter by status and page through ads with limit and offset.
+* advads/get-ad - Inspect one ad and its saved options.
+* advads/create-ad - Create an ad. Set status to draft for review.
+* advads/update-ad - Edit an ad by ID.
+* advads/delete-ad - Delete an ad by ID.
 
-**Groups**
-* advads/list-groups - List ad groups
+= Placements =
 
-**Settings**
-* advads/get-settings - Get AdSense and general settings
-* advads/update-settings - Update settings
+* advads/list-placements - Read up to 100 placements and the number returned.
+* advads/get-placement - Read one placement by ID.
+* advads/create-placement - Publish a placement for an ad or group.
+* advads/update-placement - Change a placement by ID.
+* advads/delete-placement - Permanently delete a placement.
 
-**Diagnostics**
-* advads/diagnose - Check for configuration issues
+= Groups =
+
+* advads/list-groups - List ad groups, including empty ones.
+* advads/create-group - Create a group.
+* advads/update-group - Edit a group.
+* advads/delete-group - Delete a group.
+
+= Settings and diagnostics =
+
+* advads/get-settings - Inspect general, AdSense and privacy settings.
+* advads/update-settings - Merge changes into those settings.
+* advads/diagnose - Check published counts and AdSense configuration.
 
 == Installation ==
 
-1. Ensure MCP Expose Abilities core plugin is installed and activated
-2. Ensure Advanced Ads (free) is installed and activated
-3. Upload this plugin to `/wp-content/plugins/`
-4. Activate through the Plugins menu
+1. Activate Advanced Ads, the WordPress MCP Adapter and MCP Expose Abilities.
+2. Upload the plugin ZIP using the WordPress plugin installer and activate it.
+3. Connect your MCP client and try advads/list-ads with limit and offset before making changes.
+
+Devenia MCP Updater is optional. Choose automatic updates for this plugin on the WordPress Plugins screen.
 
 == Changelog ==
+
+= 1.0.6 =
+* Describe the placement list as an array and include the new placement ID in the response schema.
+* Correct the ad listing example and document all 17 abilities.
+* Show administrators how to connect the optional updater from the Plugins screen.
 
 = 1.0.5 =
 * Fixed: Treat parameterless read abilities as no-input abilities so MCP calls without parameters validate correctly

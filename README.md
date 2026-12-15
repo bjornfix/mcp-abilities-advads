@@ -1,162 +1,109 @@
 # MCP Abilities - Advanced Ads
 
-MCP abilities for Advanced Ads. Manage ads, placements, groups, and settings programmatically.
+Find out which ad a placement points to, inspect its status and check the saved result after an edit. Your MCP client works with the ads, groups and placements already in WordPress.
 
-[![GitHub release](https://img.shields.io/github/v/release/bjornfix/mcp-abilities-advads)](https://github.com/bjornfix/mcp-abilities-advads/releases)
-[![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-blue.svg)](https://www.gnu.org/licenses/gpl-2.0)
-[![WordPress](https://img.shields.io/badge/WordPress-6.9%2B-blue.svg)](https://wordpress.org)
-[![PHP](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)](https://php.net)
+[![Release 1.0.6](https://img.shields.io/badge/release-1.0.6-blue.svg)](https://downloads.devenia.com/mcp-abilities-advads.zip)
+[![License GPL v2 or later](https://img.shields.io/badge/license-GPL--2.0%2B-blue.svg)](https://spdx.org/licenses/GPL-2.0-or-later.html)
+[![WordPress 6.9+](https://img.shields.io/badge/WordPress-6.9%2B-blue.svg)](https://wordpress.org/)
+[![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-purple.svg)](https://www.php.net/)
 
-**Tested up to:** 7.0
-**Stable tag:** 1.0.5
-**License:** GPLv2 or later
-**License URI:** https://www.gnu.org/licenses/gpl-2.0.html
+- **Tested up to:** 7.2
+- **Stable tag:** 1.0.6
+- **License:** GPLv2 or later
+- **Tags:** mcp, advanced-ads, adsense, ads
 
 ## What It Does
 
-MCP abilities for Advanced Ads. Manage ads, placements, groups, and settings programmatically.
-
-This plugin is part of the Devenia MCP abilities ecosystem. It gives an MCP-capable agent a focused, authenticated way to work with Advanced Ads work inside WordPress through MCP.
-
-**Example:** "Handle this WordPress maintenance task directly." - The agent can inspect the site, call the relevant ability, and return the result without making the human click through wp-admin for every step.
+The add-on exposes 17 WordPress abilities through the Model Context Protocol (MCP). Read ads by status, check the item assigned to a placement, edit groups and inspect general, AdSense and privacy settings. Advanced Ads controls when visitors see an ad.
 
 ## The Real Workflow
 
-In practice, the human should not have to memorize every ability name.
+A sidebar looks empty. Start with `advads/list-placements`. Find the placement and check its status and `item`. An item starting with `ad_` refers to an ad. One starting with `group_` refers to a group.
 
-The normal pattern is:
-
-1. install the base MCP stack
-2. install only the add-ons the site actually needs
-3. let the agent discover the available abilities
-4. give the agent a clear task with boundaries
-5. verify the result in WordPress
-
-The human's job is mostly to describe the goal.
-The agent's job is to figure out the mechanics.
+For a single ad, use its ID with `advads/get-ad` and check whether it is still a draft. For a group, look up the ID in `advads/list-groups` and check its ad count. After an authorized edit, read the record again and check the relevant page as a visitor.
 
 ## Why This Feels Different
 
-Most WordPress automation still leaves the repetitive part to the human.
-
-This plugin is different because the agent can act inside the site through a narrow, authenticated ability surface:
-
-- inspect current site state before changing anything
-- run the specific action needed for the task
-- return structured results that are easy to verify
-- keep the workflow inside WordPress instead of a separate checklist
-
-That changes the experience from:
-
-- `Here is what you should do in wp-admin`
-
-to:
-
-- `Tell the agent what needs doing, and let it carry out the work`
+A placement can be published while its group is empty. Checking both records lets you narrow down the cause before touching site-wide settings. The diagnostic report includes published counts and AdSense configuration. A site that only runs its own ads may have no AdSense publisher ID.
 
 ## Before vs After
 
-### Before
-
-- ask the AI what to do
-- copy the answer into WordPress by hand
-- click through wp-admin for the repetitive bits
-- postpone maintenance because the task is tedious
-
-### After
-
-- tell the agent what needs doing
-- let it inspect the relevant WordPress state
-- let it run the targeted ability
-- verify the result and move on
+| Question | In WordPress | With the add-on |
+| --- | --- | --- |
+| Which ads are drafts? | Filter the Ads screen by status. | Request drafts in batches with a limit and offset. |
+| What does a placement use? | Open the placement and inspect its item. | Read its item and follow the ad or group ID. |
+| Did the edit stick? | Reopen the record. | Request the same ID and compare the changed field. |
 
 ## Who It Is For
 
-This is a good fit for:
+Publishers and site administrators using Advanced Ads who want to inspect their inventory or make specific changes from an authenticated MCP client.
 
-- agencies managing WordPress sites with AI-assisted maintenance
-- operators who want agents to do real WordPress work instead of producing instructions
-- teams already using MCP Expose Abilities
-- sites where this WordPress area is updated often enough to deserve automation
+## Requirements
 
-It is especially useful when the manual version is repetitive enough that important maintenance gets delayed.
+- WordPress 6.9 or later with the Abilities API and PHP 7.4 or later. Check the requirements of the other plugins in your installation.
+- [Advanced Ads](https://wordpress.org/plugins/advanced-ads/) with the 2.x placement format.
+- [WordPress MCP Adapter](https://github.com/WordPress/mcp-adapter), [MCP Expose Abilities](https://devenia.com/plugins/mcp-expose-abilities/) and a connected client.
+- A WordPress account with the `manage_options` capability, including for reads.
 
 ## Documentation
 
-Start with the main plugin page and base stack documentation:
+See the [Advanced Ads add-on guide](https://devenia.com/plugins/mcp-abilities-advads/) and the [MCP setup guide](https://devenia.com/plugins/mcp-expose-abilities/).
 
-- [MCP Expose Abilities](https://devenia.com/plugins/mcp-expose-abilities/)
-- [Plugin Page](https://devenia.com/plugins/mcp-expose-abilities/#add-ons)
-- [Getting Started](https://github.com/bjornfix/mcp-expose-abilities/wiki/Getting-Started)
-- [Install Order and Dependencies](https://github.com/bjornfix/mcp-expose-abilities/wiki/Install-Order-and-Dependencies)
+## Installation
 
-If you are using an AI agent, the simplest instruction is often just:
+1. Activate Advanced Ads, WordPress MCP Adapter and MCP Expose Abilities.
+2. Download the [plugin ZIP](https://downloads.devenia.com/mcp-abilities-advads.zip). In WordPress, open **Plugins → Add Plugin → Upload Plugin**, select the ZIP and activate the add-on.
+3. Connect your MCP client to the intended site and refresh the list of abilities.
 
-- `Read https://github.com/bjornfix/mcp-expose-abilities and figure out the stack before making changes.`
+For WordPress update offers, install the optional [Devenia MCP Updater](https://downloads.devenia.com/devenia-mcp-updater.zip). You choose whether to enable automatic updates for this add-on in WordPress.
 
 ## Start Here
 
-If you are new to the stack, use this order:
-
-1. Install **Abilities API**.
-2. Install **MCP Adapter**.
-3. Install **MCP Expose Abilities**.
-4. Install **MCP Abilities - Advanced Ads**.
-5. Confirm the new abilities appear in discovery.
-6. Give the agent a clear task that uses this add-on.
-
-If you skip base-stack verification and start with add-ons immediately, troubleshooting gets harder than it needs to be.
+Ask your client to list draft ads and show their IDs and titles without making changes. A successful empty list means the query matched no ads. If the request fails, check the connected account and whether Advanced Ads is active.
 
 ## Abilities (17)
 
-| Ability | Description |
-|---------|-------------|
-| `advads/list-ads` | List ads |
-| `advads/get-ad` | Get ad details |
-| `advads/create-ad` | Create ad |
-| `advads/update-ad` | Update ad |
-| `advads/delete-ad` | Delete ad |
-| `advads/list-placements` | List placements |
-| `advads/get-placement` | Get placement details |
-| `advads/create-placement` | Create placement |
-| `advads/update-placement` | Update placement |
-| `advads/delete-placement` | Delete placement |
-| `advads/list-groups` | List groups |
-| `advads/create-group` | Create group |
-| `advads/update-group` | Update group |
-| `advads/delete-group` | Delete group |
-| `advads/get-settings` | Get Advanced Ads settings |
-| `advads/update-settings` | Update Advanced Ads settings |
-| `advads/diagnose` | Run configuration diagnostics |
+| Ability | What it does |
+| --- | --- |
+| `advads/list-ads` | Filter by status and return a batch of ads with the total number of matches. |
+| `advads/get-ad` | Read one ad, including saved content and options. |
+| `advads/create-ad` | Create an ad from a title and content. Set status to draft for review. |
+| `advads/update-ad` | Edit the specified fields of an existing ad. |
+| `advads/delete-ad` | Delete an ad by ID. |
+| `advads/list-placements` | Return up to 100 placements as a list. The total counts the rows returned. |
+| `advads/get-placement` | Read one placement and its assigned item by ID. |
+| `advads/create-placement` | Publish a placement with a slug, name, type and item. |
+| `advads/update-placement` | Change an existing placement by ID. |
+| `advads/delete-placement` | Permanently delete a placement. |
+| `advads/list-groups` | List groups, including empty ones, with ad counts and options. |
+| `advads/create-group` | Create a named group. |
+| `advads/update-group` | Edit an existing group by ID. |
+| `advads/delete-group` | Delete a group and its saved group options. |
+| `advads/get-settings` | Read general, AdSense and privacy settings. |
+| `advads/update-settings` | Merge supplied settings into the selected sections. |
+| `advads/diagnose` | Check published counts, the Advanced Ads version and AdSense configuration. |
 
 ## Usage Examples
 
-### List ads
+Read the first 20 drafts. Increase `offset` by the number returned for each subsequent batch. Stop at the total or when a batch is empty.
 
 ```json
 {
   "ability_name": "advads/list-ads",
-  "parameters": {
-    "per_page": 20,
-    "page": 1
-  }
+  "parameters": { "status": "draft", "limit": 20, "offset": 0 }
 }
 ```
 
-### Create a placement
+Inspect the placements without changing them.
 
 ```json
 {
-  "ability_name": "advads/create-placement",
-  "parameters": {
-    "slug": "header-banner",
-    "name": "Header Banner",
-    "type": "header"
-  }
+  "ability_name": "advads/list-placements",
+  "parameters": {}
 }
 ```
 
-### Run diagnostics
+Check published counts and whether AdSense Auto ads are enabled.
 
 ```json
 {
@@ -165,55 +112,35 @@ If you skip base-stack verification and start with add-ons immediately, troubles
 }
 ```
 
+## Safe Use
+
+Read the target record first. A new ad defaults to published, and creating a placement publishes it immediately. Confirm the site, ID and requested change before writing. Deletions can be permanent. Keep ad code, account details and settings private.
+
 ## Changelog
 
+### 1.0.6
+
+- Describe the placement list as an array and include the new placement ID in the response schema.
+- Correct the ad listing example and document all 17 abilities.
+- Show administrators how to connect the optional updater from the Plugins screen.
+
 ### 1.0.5
-- Fixed: Treat parameterless read abilities as no-input abilities so MCP calls without parameters validate correctly
 
-### 1.0.4
-- Fixed: Updated WordPress compatibility metadata for the Abilities API requirement and refreshed the public package checksum
-
-### 1.0.3
-- Fixed: Removed hard plugin header dependency on abilities-api to avoid slug-mismatch activation blocking
-
-### 1.0.2
-- Improve list query efficiency and normalize status input
-- Use a direct placement slug lookup for faster create checks
-
-### 1.0.1
-- Fixed placements to use Advanced Ads 2.0+ custom post type storage
-- Placements are now stored as `advanced_ads_plcmnt` posts, not options
-
-### 1.0.0
-- Initial release
-- 9 abilities for ads, placements, groups, and settings management
+- Allow read operations that take no parameters to run without an input object.
 
 ## Contributing
 
-PRs welcome. Keep changes focused on the plugin's WordPress ability surface and preserve authenticated, explicit workflows.
+Include the WordPress and Advanced Ads versions, the ability name, a redacted example and the expected result when reporting a problem.
 
 ## License
 
-GPL-2.0+
+[GNU General Public License, version 2 or later](https://spdx.org/licenses/GPL-2.0-or-later.html).
 
 ## Author
 
-[Devenia](https://devenia.com) - We've been doing SEO and web development since 1993.
+[basicus](https://profiles.wordpress.org/basicus/)
 
 ## Links
 
-- [Plugin Page](https://devenia.com/plugins/mcp-expose-abilities/#add-ons)
-- [MCP Expose Abilities](https://devenia.com/plugins/mcp-expose-abilities/)
-- [GitHub Releases](https://github.com/bjornfix/mcp-abilities-advads/releases)
-
-## Star and Share
-
-If this plugin saves you time or makes WordPress maintenance easier to verify, please:
-
-- star the repo
-- share it with people running WordPress sites
-- point them to the main plugin page so they can see what the ecosystem can actually do
-
-Why do it?
-
-Because agent-friendly open WordPress tooling helps more of the boring but important work get done.
+- [Plugin page](https://devenia.com/plugins/mcp-abilities-advads/)
+- [Download the ZIP](https://downloads.devenia.com/mcp-abilities-advads.zip)
